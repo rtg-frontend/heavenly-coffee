@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heavenly Coffee | Coffee, tea, milkshakes and lemonade</title>
+<meta name="description" content="Heavenly Coffee: fresh coffee, tea, milkshakes and lemonade. Pick your drink and size, add it to your cart and order.">
+<meta name="theme-color" content="#8FCBF2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><circle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%238FCBF2%27/><ellipse cx=%2716%27 cy=%279%27 rx=%278%27 ry=%273%27 fill=%27none%27 stroke=%27%23F5B93A%27 stroke-width=%273%27/><circle cx=%2716%27 cy=%2721%27 r=%277%27 fill=%27%232B1A12%27/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">HeavenCoffee</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+    </nav>
+    <button class="cart-btn" id="open-cart" type="button" aria-label="Open cart, 0 items">Cart <span class="count" id="count">0</span></button>
+  </div>
+
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+
+      <div>
+        <h1>The Best &amp; Tastiest Coffee Only We Have</h1>
+        <p>Heavenly taste of coffee and other drinks.</p>
+        <a class="btn gold" href="#menu">Take order</a>
+      </div>
+
+      <div class="halo-wrap">
+        <span class="halo" aria-hidden="true"></span>
+        <img src="img/coffee/angelLatte.jpg" alt="Angelic Latte" onerror="this.hidden=true">
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-top">
+
+        <h2 id="about-title">About our beans and coffee</h2>
+        <p>We have been making coffee since 2021. Our own factory produces the coffee beans, and our mission is simple: to make the best coffee in the whole world.</p>
+      </div>
+      <ul class="why">
+        <li><h3>Fresh beans</h3><p>We make our beans in our own factory, so you only drink fresh coffee.</p></li>
+        <li><h3>Comfy places</h3><p>Our cafés are always warm and soft. We have free Wi-Fi and sleep zones where you can take a nap: 5 dollars for 8 hours of sleep.</p></li>
+        <li><h3>Good staff</h3><p>Our staff are qualified professionals. You can trust their level and never worry about how your coffee or tea will be made.</p></li>
+      </ul>
+
+    </div>
+  </section>
+
+  <section class="sec menu-sec" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <h2 id="menu-title">Menu of our sweet &amp; tasty drinks</h2>
+
+      <div class="tabs" role="group" aria-label="Drink categories">        
+        <button class="tab" type="button" data-cat="coffee" aria-pressed="true">Coffee</button>
+        <button class="tab" type="button" data-cat="tea" aria-pressed="false">Tea</button>
+        <button class="tab" type="button" data-cat="milkshakes" aria-pressed="false">Milkshakes</button>
+        <button class="tab" type="button" data-cat="lemonade" aria-pressed="false">Lemonade</button>
+      </div>
+
+      <ul class="menu" id="menu-list"></ul>
+
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">All Rights Reserved by RTG 2026.</div>
+</footer>
+
+<dialog class="dlg drink" id="drink-dlg" aria-labelledby="d-name">
+
+  <button class="x" type="button" data-close aria-label="Close">×</button>
+  <img id="d-img" alt="" onerror="this.style.visibility='hidden'">
+  <div class="d-body">
+    <h2 id="d-name"></h2>
+    <p id="d-text"></p>
+
+    <fieldset>
+      <legend>Size</legend>
+      <div class="sizes" id="d-sizes"></div>
+    </fieldset>
+    
+    <div class="d-row">
+      <div class="qty">
+        <button type="button" id="d-minus" aria-label="Decrease quantity">−</button>
+        <output id="d-qty">1</output>
+        <button type="button" id="d-plus" aria-label="Increase quantity">+</button>
+      </div>
+      <button class="btn" type="button" id="d-add">Add to cart</button>
+    </div>
+  </div>
+
+</dialog>
+
+<dialog class="dlg cart" id="cart-dlg" aria-labelledby="cart-title">
+
+  <div class="cart-head">
+    <h2 id="cart-title">Your cart</h2>
+    <button class="x" type="button" data-close aria-label="Close cart">×</button>
+  </div>
+  <ul class="cart-list" id="cart-list"></ul>
+  <div class="empty" id="cart-empty">
+    <p id="empty-text"></p>
+    <button class="btn" type="button" data-close>Browse the menu</button>
+  </div>
+
+  <form class="order" id="order">
+    <div class="total"><span>Total</span><strong id="total">$0.00</strong></div>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+    <label>Address<input name="address" autocomplete="street-address" required></label>
+    <button class="btn" type="submit">Place order</button>
+    <button class="link" type="button" id="clear">Clear cart</button>
+  </form>
+
+</dialog>
+
+<p class="toast" id="toast" role="status"></p>
+
+<script src="script.js" defer></script>
+</body>
+</html>
